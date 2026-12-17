@@ -1,10 +1,10 @@
 # 中文教材编写 Skills
 
-![version](https://img.shields.io/badge/version-1.6.0-blue)
+![version](https://img.shields.io/badge/version-1.7.0-blue)
 
 ![skills](https://img.shields.io/badge/skills-10-green)
 
-![rules](https://img.shields.io/badge/规范库-77%20条-orange)
+![rules](https://img.shields.io/badge/规范库-94%20条-orange)
 
 ![scope](https://img.shields.io/badge/学科-管理科学与工程-lightgrey)
 
@@ -16,9 +16,9 @@
 
 写教材真正的麻烦不是「写不出来」，而是**写出来的东西不像一本教材**：篇幅凭感觉、练习和正文对不上、审校靠通读一遍说「感觉还行」。这套 skill 的做法是把这些判断变成可核对的事实——字数按区间卡、每题必须挂学习目标、审校先跑脚本再过人眼。
 
-**不绑定某一个客户端。** 内容就是 Markdown 规则 + 纯 Python 脚本：遵循 [Agent Skills](https://skill.md) 开放标准的客户端（Claude Code、Cursor、Codex、WorkBuddy 等）可直接加载；不支持的客户端也能用——把仓库放进项目、在 `AGENTS.md` 里指个路即可；**完全不用 AI 也能跑**，四个校验脚本是零依赖的命令行工具。
+**不绑定某一个客户端。** 内容就是 Markdown 规则 + 纯 Python 脚本：遵循 [Agent Skills](https://skill.md) 开放标准的客户端（Claude Code、Cursor、Codex、WorkBuddy 等）可直接加载；不支持的客户端也能用——把仓库放进项目、在 `AGENTS.md` 里指个路即可；**完全不用 AI 也能跑**，七个校验与审计脚本是零依赖的命令行工具。
 
-**规则不是拍脑袋定的，但要分清两种依据。** 77 条里，第八至十节那类「写作范式」规则能追到参考教材的具体页码——它们是从样本里**总结**出来的，只证明「好教材这么写」，不证明「不这么写就错」。第十一节 9 条语病与逻辑规则（`YY-31`…`YY-39`）性质不同：来自汉语语法通则与 GB/T 15835，是**规范**而非抽样，所以判据更硬，审校时须逐处报出并给改法，不允许只写「句子不通」。版式参数则是用 300 dpi 渲染逐像素量出来的（版心 133.6 mm、每行 36 字、行距 1.65 倍），不是照抄 Word 默认值。拆解过程完整记在 `docs/` 里，**包括被推翻的判断和一处延续了四个版本的事实错误**——留错账是为了让后来的人看得出哪条规则改过、为什么改。
+**规则不是拍脑袋定的，但要分清依据。** 94 条里，第八至十节那类「写作范式」规则能追到参考教材的具体页码——它们是从样本里**总结**出来的，只证明「好教材这么写」，不证明「不这么写就错」。第十一节 9 条语病与逻辑规则（`YY-31`…`YY-39`）性质不同：来自汉语语法通则与 GB/T 15835，是**规范**而非抽样，所以判据更硬，审校时须逐处报出并给改法，不允许只写「句子不通」。新增的 17 条来自[两本 MBA 教材实战复盘](docs/阶段7-两本MBA教材实战复盘.md)，属于经验规则，不能当成语法规范。版式参数则是用 300 dpi 渲染逐像素量出来的（版心 133.6 mm、每行 36 字、行距 1.65 倍），不是照抄 Word 默认值。拆解过程完整记在 `docs/` 里，**包括被推翻的判断和一处延续了四个版本的事实错误**——留错账是为了让后来的人看得出哪条规则改过、为什么改。
 
 > ⚠️ **使用前请读第八节。** 本项目的规范库未经学科专家签字，人工盲评经项目负责人决定豁免。产出只能作内部起草，不得对外称「已审定教材」。
 
@@ -70,6 +70,8 @@ textbook-builder ── 总控：读项目状态，判断你在第几步，路�
 
 说「我要写一本教材」或「下一步做什么」。它读 `项目状态.md`，判断当前处在 0–9 的哪一步，用三行讲清：现在第几步、这一步要什么输入、下一步做什么。**它不写作**，只做状态判断与路由。
 
+多模型协作可选。先冻结事实台账和数值总表，再用一章跑通要旨、机检、独立审校和总控终审。作者认可后推开，最后验收全书。派单、指纹和交接办法见 [总控](skills/textbook-builder/SKILL.md)。
+
 > 进度以文件事实为准——产物存在、能过对应脚本、命名符合规则，三者齐才算完成。用户说「我写完了」不算。一次只推进一个环节；步骤固定 0–9 共十步（第 0 步是人工的需求定义），不得自创第 10 步。
 
 ### 1 `textbook-analyzer` — 把样本教材拆成可用的规律
@@ -92,7 +94,7 @@ textbook-builder ── 总控：读项目状态，判断你在第几步，路�
 
 ### 4 `unit-writer` — 写一课完整正文
 
-六栏固定：导语 / 正文 / 案例 / 思考 / 练习 / 拓展，顺序不可变。导语走四段式（铺背景 → 用「然而」把好处翻成麻烦 → 落成本课任务 → 说明有什么用），正文走「概念 → 模式 → 机制 → 边界」。
+六栏固定：导语 / 正文 / 案例 / 思考 / 练习 / 拓展，顺序不可变。章节制每节开头用两句交代问题和结论。单元制导语可走四段式（铺背景 → 用「然而」把好处翻成麻烦 → 落成本课任务 → 说明有什么用），正文走「概念 → 模式 → 机制 → 边界」。
 
 其中第二步「模式」有两个坑：只给一种就往下走（读者当成唯一解），或者给几种却写成清单（「常用方法有 A、B、C」，读者不知道为什么往下换）。**正确做法是接力**——后一个的出场理由来自前一个的缺点：缺点分条写实 → 外部条件变了 → 缺点尖锐化 → 「在这种背景下 B 产生」。
 
@@ -112,7 +114,7 @@ textbook-builder ── 总控：读项目状态，判断你在第几步，路�
 
 ### 7 `textbook-reviewer` — 判能不能交，且不改稿
 
-三步：先跑脚本收下全部事实性违规（**脚本结论不得手改**），再过五个否决项，最后五维打分。否决项触发任意一条，结论直接「不通过」、不给加权分——**给分会让否决被平均数稀释**。
+三步：先跑脚本收下全部事实性违规（**脚本结论不得手改**），再过五个否决项，单课最后按五维加权。整章终审另加理论深度、案例与数据，七维各须达到 4 分。改写后核口径、逻辑和读者视角。否决项触发任意一条，结论直接「不通过」、不给加权分——**给分会让否决被平均数稀释**。
 
 > 每条意见必须能定位到原文，说不出位置的删掉这条。不代写片段（代写就变成改稿）。分数低于 4.0 不得判「通过」。不审自己写的稿。
 
@@ -124,7 +126,7 @@ textbook-builder ── 总控：读项目状态，判断你在第几步，路�
 
 **B 档 整书修订**——一本多章初稿，问题跨章（体系缺块、术语打架、案例大面积可疑）。走五阶段：全书诊断（D1–D8）→ 样板章精修 → 提炼《全书编写与修改规范》→ 逐章对齐 → 终审验收与退回，四道关卡必停。此时**允许改结构、改案例、重写段落**，约束不再靠可枚举的规则，改由「样板章终稿 + 本书规范」这份实物化标准承担。
 
-> A 档：每条改动都要说得出违反了哪条规则号，说不出就退回不做；`[简]` 类的虚化结构与欧化句式除外——那两类是风格偏好不是规则，不得冒充编号。三个标记定死：`[待核实]` 缺出处、`[待确认]` 口径须取舍、`[待补]` 论证缺一环，一个都不许自己补。篇幅按**整篇** 80%–110%（单段缩到四成不算违规）。判据 77 条里的 `YY-31`…`YY-39`，其中病句可脚本判、逻辑只给定位待人工定判。
+> A 档：每条改动都要说得出违反了哪条规则号，说不出就退回不做；`[简]` 类的虚化结构与欧化句式除外——那两类是风格偏好不是规则，不得冒充编号。三个标记定死：`[待核实]` 缺出处、`[待确认]` 口径须取舍、`[待补]` 论证缺一环，一个都不许自己补。篇幅按**整篇** 80%–110%（单段缩到四成不算违规）。判据 94 条里的 `YY-31`…`YY-39`，其中病句可脚本判、逻辑只给定位待人工定判。
 >
 > B 档：五阶段产物全在 `_修订工作区/`，决策依据是文件不是对话记忆；否决项全过、一般项 ≥90%、各维 ≥4 分才算过；同一章连续 3 轮不通过就上报用户，不硬扛。**D1 整体架构与 D5 章节衔接是全书层独有的两维**，五维评分里没有对应——因为审校一次只看一课，看不见章序与跨章定义冲突。
 
@@ -134,7 +136,7 @@ textbook-builder ── 总控：读项目状态，判断你在第几步，路�
 
 按排版映射表 v2 套样式：版心 14.6 cm、正文五号、固定行距 **17 pt**（对 10.5 pt 正文即 17 ÷ 10.5 ≈ **1.62 倍**；样本实测基线间距 17.3 pt ≈ 1.65 倍，取整到 17 pt 是排版落地值）。合册排版时补章末三栏（内容提要 / 重点 / 参考文献）——这是**章级产物**，写课时覆盖不到，只能在这一环补。
 
-> 不要改成 Word 预设的「1.5 倍行距」，那会让一面只装 900 字。排版阶段改一个字都得回 `unit-writer`。图位说明保留为占位文字，不能悄悄删。不生成 PDF。
+> 不要改成 Word 预设的「1.5 倍行距」，那会让一面只装 900 字。排版阶段改一个字都得回 `unit-writer`。内部稿保留图位说明。终稿核实成图。不生成 PDF。
 
 **这套件不做什么**：纯翻译、查重、逐字校对错别字、生成插图、生成 PDF、考试命题。**只想要语言润色**（不改结构、不重写内容）的，直接找第 8 环 `textbook-polish` 的 A 档；**手上是一整本初稿、要成规模修到位**的，找同一环的 B 档。
 
@@ -183,7 +185,7 @@ cp -r skills/* <目标目录>/
 
 ```markdown
 教材编写按 skills/textbook-builder/SKILL.md 的流程走。
-各环节规则见 规范库/（77 条，TY/YY/XD/LX/SJ 编号）。
+各环节规则见 规范库/（94 条，TY/YY/XD/LX/SJ 编号）。
 正文写完必须跑 skills/unit-writer/scripts/check_draft.py，有 ERROR 不得交付。
 ```
 
@@ -201,16 +203,21 @@ python $SKILLS/unit-writer/scripts/check_draft.py \
 
 跑出 `0 个 ERROR，0 个 WARN` 说明脚本与规则副本都齐了。若报「未识别到三层小标题」之类的结构错误，多半是文件没拷全；若报 `No such file`，检查链接是否指到了目录本身而不是目录内容。
 
-**不用 AI 也能用。** 四个校验脚本只依赖 Python 标准库（3.8+，无第三方包），可以当普通命令行工具使：
+**不用 AI 也能用。** 下列七个脚本只依赖 Python 标准库（3.8+，无第三方包），可以当普通命令行工具使：
 
 ```bash
 python skills/unit-writer/scripts/check_draft.py 我的稿件.md
 python skills/outline-designer/scripts/check_outline.py 我的大纲.md
 python skills/curriculum-mapper/scripts/check_lo.py LO表.csv
 python skills/exercise-designer/scripts/check_exercise.py 习题.md --level=MBA
+python3 skills/textbook-formatter/scripts/table_audit.py 正文/ > 表格审计.md
+python3 skills/textbook-formatter/scripts/caption_check.py 正文/
+python3 skills/textbook-reviewer/scripts/ref_audit.py 正文/
 ```
 
-唯一有外部依赖的是 `textbook-analyzer/scripts/render_pages.py`（扫版 PDF 需要 `pip install pymupdf` 才能渲染）。规则本身也是可读的：`规范库/` 里 77 条就是给人看的，不装任何工具、不看任何代码，照着写也行。
+后三个脚本都支持 `--help` 和 `--selftest`。表格逐个判用途，表题在上，图题在下。文献双向比对只列待核线索，须回到原文确认。
+
+唯一有外部依赖的是 `textbook-analyzer/scripts/render_pages.py`（扫版 PDF 需要 `pip install pymupdf` 才能渲染）。规则本身也是可读的：`规范库/` 里 94 条就是给人看的，不装任何工具、不看任何代码，照着写也行。
 
 ---
 
@@ -296,15 +303,15 @@ $ python skills/unit-writer/scripts/check_draft.py skills/unit-writer/assets/范
 
 ## 七、规则库
 
-`规范库/` 是规则母本，共 **77 条**，用编号前缀区分来源：
+`规范库/` 是规则母本，共 **94 条**，用编号前缀区分来源：
 
 | 文件        | 编号                | 条数 | 管什么                                       |
 | --------- | ----------------- | -- | ----------------------------------------- |
-| `体例规范.md` | `TY-01` … `TY-20` | 20 | 层级、编号、六栏体例、术语引注、章末收口、字数口径、章末参考文献、多框架选定 |
-| `语言风格.md` | `YY-01` … `YY-36` | 36 | 判断依据原则；句式人称；段级推进（学术史／分域／收口／全景段／候选出场）；结构给成因、争议给共识；**句子成立性（语病／指代／因果／推论／语域／数量）**；附 5 类禁用词表 |
+| `体例规范.md` | `TY-01` … `TY-25` | 25 | 层级、编号、六栏体例、术语引注、章末收口、字数口径、章末参考文献、多框架选定、图表取舍与题注 |
+| `语言风格.md` | `YY-01` … `YY-48` | 48 | 判断依据原则；句式人称；段级推进（学术史／分域／收口／全景段／候选出场）；结构给成因、争议给共识；**句子成立性（语病／指代／因果／推论／语域／数量）**；并列、关联与否定、可读性改写、禁用词表 |
 | `学段适配.md` | `XD-01` … `XD-05` | 5  | 本科高年级 / MBA 的篇幅参数与难度曲线                    |
 | `练习设计.md` | `LX-01` … `LX-08` | 8  | 三层结构、题型配比、可评分性                            |
-| `审校标准.md` | `SJ-X1` … `SJ-X5` | 5  | 五维权重、否决项、脚本可判项清单                          |
+| `审校标准.md` | `SJ-X1` … `SJ-X8` | 8  | 单课五维、五项否决、整章七维、改写复核                          |
 
 **六栏体例**（顺序不可变）：导语 → 正文 → 案例 → 思考 → 练习 → 拓展。
 
@@ -324,9 +331,9 @@ $ python skills/unit-writer/scripts/check_draft.py skills/unit-writer/assets/范
 
 | 项目   | 结果                                                                                                                              |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------- |
-| 触发测试 | 9 skill × 20 用例 = 180 条，漏判 0 / 误判 0（`tools/trigger_test.py`）                                                                    |
+| 触发测试 | 10 个 skill 共 211 条关键词用例，漏触发 0 / 误触发风险 0（`tools/trigger_test.py`）                                                                    |
 | 脚本回归 | 4 个校验脚本 0 ERROR（`check_lo` / `check_outline` / `check_draft` / `check_exercise`）                                                 |
-| 一致性检查 | `tools/consistency_check.py` 0 ERROR / 0 WARN：副本与母本 md5 一致、引用路径全部存在、脚本参数有出处、九份章节结构一致、步骤编号连续 |
+| 一致性检查 | `tools/consistency_check.py` 0 ERROR / 0 WARN：副本与母本 md5 一致、引用路径全部存在、脚本参数有出处、十份章节结构合规、步骤编号连续 |
 | 审校用例 | 范文 0 ERROR / 0 WARN；故意写坏的稿件 17 ERROR / 4 WARN。另有 2 条否决项由人工判出（`SJ-X2` 科学性错误、`SJ-X4` 编造事实）——**脚本一条都没报出来**，这正是「脚本查格式、人工查对错」必须分工的证据 |
 | 跨学段  | 同一课写成本科版与 MBA 版，篇幅差异可被脚本检出（`XD-05`）                                                                                             |
 | 对照组  | 有 skill / 无 skill 各一份，差异可逐条核对                                                                                                   |
@@ -337,7 +344,7 @@ $ python skills/unit-writer/scripts/check_draft.py skills/unit-writer/assets/范
 | 项目           | 状态    | 这意味着什么                      |
 | ------------ | ----- | --------------------------- |
 | 人工盲评（A/B 评分） | ⏭️ 豁免 | 「用了 skill 是否更好」**没有对照评分证据** |
-| 规范库 5 份专家签字  | ⏭️ 豁免 | 「77 条规则是否正确」**只有编写者自证**     |
+| 规范库 5 份专家签字  | ⏭️ 豁免 | 「94 条规则是否正确」**只有编写者自证**     |
 
 **豁免不等于通过。** 这两项是 SOP 要求的人工闸门，经项目负责人决定跳过。后果必须由使用者承担：
 
@@ -360,7 +367,7 @@ $ python skills/unit-writer/scripts/check_draft.py skills/unit-writer/assets/范
 │       ├── references/      该 skill 用到的规则副本
 │       ├── scripts/         自检脚本
 │       └── assets/          模板与范文（含排版映射表 v2）
-├── 规范库/                   5 份规则母本（77 条）
+├── 规范库/                   5 份规则母本（94 条）
 ├── docs/
 │   ├── 阶段2-样本拆解报告.md        九维拆解方法
 │   ├── 阶段2b-写作风格专项拆解.md   句式、人称、推进方式
@@ -369,12 +376,13 @@ $ python skills/unit-writer/scripts/check_draft.py skills/unit-writer/assets/范
 │   ├── 阶段2f-排版图表与文字风格实测.md  像素级版式测量
 │   ├── 阶段5-测试与评估报告.md
 │   ├── 阶段6-发布检查清单.md
+│   ├── 阶段7-两本MBA教材实战复盘.md
 │   ├── 测试用例/             T-03 ~ T-07 与两份对照组
 │   └── 盲评包/               A/B 文件 + 评分表 + 密封映射表
 ├── tools/
 │   ├── trigger_test.py       触发回归工具
 │   └── consistency_check.py  十个 skill 与规范库的一致性检查
-├── dist/                     交付包 zip（旧版在 archive/）
+├── dist/                     交付包 zip（早期版本在 archive/）
 ├── 需求说明书.md             阶段 1 产出：范围、边界、验收标准
 ├── CHANGELOG.md              版本记录与已知问题
 └── README.md
@@ -394,14 +402,17 @@ $ python skills/unit-writer/scripts/check_draft.py skills/unit-writer/assets/范
 同步命令：
 
 ```bash
-cp 规范库/*.md skills/textbook-reviewer/references/
-cp 规范库/体例规范.md 规范库/学段适配.md skills/outline-designer/references/ skills/textbook-builder/references/
-cp 规范库/体例规范.md 规范库/语言风格.md 规范库/学段适配.md 规范库/练习设计.md skills/unit-writer/references/
-cp 规范库/语言风格.md skills/material-creator/references/
-cp 规范库/审校标准.md skills/textbook-polish/references/
-cp 规范库/体例规范.md 规范库/学段适配.md skills/textbook-formatter/references/
-cp skills/unit-writer/scripts/check_draft.py skills/textbook-reviewer/scripts/
-cp skills/unit-writer/scripts/lang_rules.py skills/textbook-reviewer/scripts/ skills/textbook-formatter/scripts/ skills/textbook-polish/scripts/
+for master in 规范库/*.md; do
+  for copy in skills/*/references/"${master##*/}"; do
+    if [ -f "$copy" ]; then cp "$master" "$copy"; fi
+  done
+done
+for skill in textbook-reviewer textbook-formatter; do
+  cp skills/unit-writer/scripts/check_draft.py "skills/$skill/scripts/"
+done
+for skill in textbook-reviewer textbook-formatter textbook-polish; do
+  cp skills/unit-writer/scripts/lang_rules.py "skills/$skill/scripts/"
+done
 cp skills/outline-designer/scripts/check_outline.py skills/unit-writer/scripts/
 ```
 
@@ -409,7 +420,7 @@ cp skills/outline-designer/scripts/check_outline.py skills/unit-writer/scripts/
 
 ### 版本历史
 
-十四个版本都有 Release 和对应 zip，全部可从 [Releases](https://github.com/hcming2026/textbook-writing-skills/releases) 下载。**要装就用 Releases 页里 tag 最大的那个**——本表只记改了什么，不记发没发。
+线上版本可从 [Releases](https://github.com/hcming2026/textbook-writing-skills/releases) 下载。**要装就用 Releases 页里 tag 最大的那个**——本表只记改了什么，不记发没发。
 
 > **为什么表里不写「当前版 / 待打包 / 未发布」这类状态词。** 本 README 就在交付包里，状态词写进去必然自相矛盾：包做好了，「待打包」就是假的；包一改，「已发布」又可能过期。v1.4.0 发布时就踩过一次——包名叫 v1.4.0，包里却写着「尚未打包发布」，只好删附件重传。现在状态一律不进文件，由 Releases 页回答。
 
@@ -417,7 +428,8 @@ cp skills/outline-designer/scripts/check_outline.py skills/unit-writer/scripts/
 
 | 版本 | 这一版做了什么 | 规则数 | 附件 |
 |---|---|---|---|
-| **v1.6.0** | `textbook-polish` 分两档：A 档单件润色（原文不动）、B 档整书修订（吸收外部技能 `mba-textbook-revision` 的五阶段流程，重写而非粘贴）。D1–D8 逐维映射到已有五维，D1/D5 标注为全书层独有；工作区进度与 `项目状态.md` 接上，不建第二套。规则编号总数不变，仍是 77——整书修订是流程不是判据 | 77 | 96 文件，大小见 Release 页 |
+| **v1.7.0** | 两本 MBA 教材实战复盘。新增语言 9 条、体例 5 条、审校 3 条。六个 skill 接入，另附表格、题注、文献检查脚本 | 94 | 100 文件，大小见发布说明 |
+| v1.6.0 | `textbook-polish` 分两档：A 档单件润色（原文不动）、B 档整书修订（吸收外部技能 `mba-textbook-revision` 的五阶段流程，重写而非粘贴）。D1–D8 逐维映射到已有五维，D1/D5 标注为全书层独有；工作区进度与 `项目状态.md` 接上，不建第二套。规则编号总数不变，仍是 77——整书修订是流程不是判据 | 77 | 96 文件，大小见 Release 页 |
 | v1.5.2 | 审计 v1.5.0 的整合吸收率：源技能八章约八成落地，补上四处真空——语序不当升为 YY-31⑤（YY-31 四类扩为五类，判定近全靠人工）；机械排比与凑数三连、版式切碎正文写进 `改稿动作.md` §四；空洞开场与空泛拔高收尾只作**线索不作判据**。规则编号总数不变，仍是 77 | 77 | 95 文件，大小见 Release 页 |
 | v1.5.1 | 修「十步」与「十个 skill」的计数逻辑：0 需求定义是人工步、总控不占步，两边都是十但成员不同；README 补上缺失的第 8 环小节（此前十个 skill 只介绍了九个）；修「不适用：润色」的自相矛盾 | 77 | 95 文件，513,375 B |
 | v1.5.0 | 把外部单文件 skill `mba-textbook-polishing` 按本系列架构重写并入 `textbook-polish`：新增 YY-37 并列同层／YY-38 关联词核准／YY-39 否定与矛盾（三条全是 B 级，不落脚本）；补「精简与去欧化」一节（无规则号，附 C-02 反证）；输出由三件扩为五件（+术语表 +待确认）；流程加第 7 步「衔接与去重复」；修两处指错内容的规则引用 | 77 | 95 文件，511,272 B |
