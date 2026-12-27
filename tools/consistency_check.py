@@ -197,7 +197,7 @@ def check_description_boundary():
 # 「案例虚构化」「MBA 案例须含信息不对称」「案例数据自洽」——六处引用全部悬空。
 # 编号写对了格式、指向了别的内容，比写错格式更难发现：肉眼看着像有依据，
 # 实际上等于自造判据。前六项检查都发现不了，故单列一项。
-RULE_ID = re.compile(r"\b((?:TY|YY|XD|LX)-\d{2}|SJ-X\d)\b")
+RULE_ID = re.compile(r"\b((?:TY|YY|XD|LX)-\d{2}|SJ-X\d+)\b")
 
 # 这些文件里允许出现母本之外的编号：测试用例是故意写错的样本稿
 RULE_REF_SKIP = ("测试用例",)
